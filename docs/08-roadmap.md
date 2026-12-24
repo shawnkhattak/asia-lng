@@ -10,7 +10,7 @@ Begin with [Python tooling](https://github.com/shawnkhattak/asia-lng/issues/1) a
 | --- | --- | --- |
 | A–C | Japanese trade · v0.1.0 | One manually checked month, then twelve reconciled months with correction history |
 | D–F | Japan pilot · v0.2.0 | Reviewed inventory and contract records, station data, a recovery drill and 14 days of checks |
-| G | Shared interface · v0.3.0 | Unchanged Japanese output and a second synthetic market |
+| G | Shared interface · v0.3.0 | Reusable interfaces, West and Central Asia review, and a qualified comparison market |
 | H | South Korea case study · v0.4.0 | Twelve reconciled months and a report on what the framework could reuse |
 | I | East Asia · v0.5.0 | Independent scope decisions for China and Taiwan |
 | J | South Asia · v0.6.0 | India, Pakistan and Bangladesh assessed for revision, delivery and unit differences |
@@ -23,7 +23,7 @@ Versions are targets. Each issue links its prerequisites and evidence requiremen
 
 For every planned series record market, definition, earliest verified period, last confirmed release, missing months, permitted uses and disposition. Keep restricted or unavailable series visible as gaps. Close a feasibility issue with evidence of a blocker only when the issue explicitly allows it. An implementation or release that needs unavailable data remains blocked until a valid alternative or documented scope revision is approved.
 
-Asia-wide coverage is a long-term goal. The first markets are a working sequence. Reassess remaining Asian markets at each release using demand for the measure, primary-source access, historical depth and comparability. Track suppliers outside Asia as partner origins. Treat any new supply-side dataset as a separate source review.
+Asia-wide coverage is a long-term goal. The case studies are examples. Use the [coverage policy](09-coverage.md) for every region. Reassess remaining Asian markets at each release using demand for the measure, primary-source access, historical depth and comparability. Track suppliers and customers outside Asia as partners in the corresponding direction. Treat any new supply-side dataset as a separate source review.
 
 ## Detailed work sequence
 

@@ -1,14 +1,16 @@
 name: Publish reviewed wiki
 on:
-  push:
-    branches: [main]
-    paths: ['wiki/**']
   workflow_dispatch:
+    inputs:
+      expected_wiki_revision:
+        description: "Reviewed wiki HEAD from git ls-remote https://github.com/shawnkhattak/asia-lng.wiki.git HEAD"
+        required: true
+        type: string
 permissions:
   contents: write
 jobs:
   publish:
-    if: github.repository == 'shawnkhattak/asia-lng' && github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || github.event.head_commit.message == 'Publish Asia LNG regional framework and guided wiki')
+    if: github.repository == 'shawnkhattak/asia-lng' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -16,6 +18,7 @@ jobs:
           persist-credentials: false
       - name: Update reviewed pages and verify the remote wiki
         env:
+          REVIEWED_REVISION: ${{ inputs.expected_wiki_revision }}
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
@@ -26,7 +29,12 @@ jobs:
           export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $auth"
           dest="$RUNNER_TEMP/project-wiki"
           git clone --depth 1 "https://github.com/$GITHUB_REPOSITORY.wiki.git" "$dest"
+          if [[ "$(git -C "$dest" rev-parse HEAD)" != "$REVIEWED_REVISION" ]]; then
+            echo "Wiki changed since review. Reconcile edits before publishing."
+            exit 1
+          fi
           for file in wiki/*.md; do
+            test -f "$file" && test ! -L "$file"
             name=${file##*/}
             test ! -L "$dest/$name"
             cp "$file" "$dest/$name"

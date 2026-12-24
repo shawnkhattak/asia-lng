@@ -50,3 +50,13 @@ Policy decisions are separate for viewing, automated access, retaining originals
 5. If storage is lost, restore the database and matching allowed artifacts to an isolated instance. Check digest references, row counts, current and historical exports before switching back.
 
 Back up the database and permitted artifact manifest daily, encrypt private backups and test a restore before the pilot tag. Target at most one day of lost local state and a four-hour recovery window, then measure the drill. Apply source-specific retention to originals and backups. Record time, bytes, API calls, tokens, costs, failures and accepted row counts per job. Benchmark the first month before sizing historical storage.
+
+## Wiki updates
+
+The wiki has its own Git history. Before publishing, compare the current wiki with the Markdown under wiki/ on main. Reconcile any direct edits into the repository first. Run python3 scripts/check.py, then obtain the reviewed revision with the following command.
+
+```sh
+git ls-remote https://github.com/shawnkhattak/asia-lng.wiki.git HEAD
+```
+
+Use Actions → Publish reviewed wiki → Run workflow on main and enter the full reviewed wiki commit hash. Publication stops if that revision has changed. The job updates named Markdown files, leaves other pages and the footer alone, and verifies the remote commit after a normal push. No scheduled or routine main-branch push publishes the wiki.
