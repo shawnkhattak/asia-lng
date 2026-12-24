@@ -61,8 +61,8 @@ Track progress in [GitHub milestones](https://github.com/shawnkhattak/asia-lng/m
 
 Start with A01. Extend the starter CLI with a dependency lock, lint and test checks, and typed settings for a local data directory. Keep the existing plan check working. Include the test output and a short explanation of how to run it from a fresh clone. Leave live retrieval, model integration and database writes for their dependent issues.
 
-## After the pilot
+## Shared framework and regional work
 
-[Milestones G–L](08-roadmap.md) continue the Japan pilot with a reusable adapter interface, a South Korean validation study, staged regional coverage and replication tests. [Experiment protocols](../research/experiments.md) define the comparisons before results are collected.
+[Milestones G–L](08-roadmap.md) build on the pilot with a reusable adapter interface, independent regional studies, staged regional coverage and replication tests. [Experiment protocols](../research/experiments.md) define the comparisons before results are collected.
 
 Longer Japanese history remains a separate research target. Extend toward 2015 one year at a time where editions can be verified. Track gaps, actual vintage availability and the cost of repeat downloads. Additional questions about nuclear generation, terminal capacity and tenders require separate source reviews.

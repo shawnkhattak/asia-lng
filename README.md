@@ -2,32 +2,30 @@
 
 **Shawn Khattak**
 
-[Wiki](https://github.com/shawnkhattak/asia-lng/wiki) · [Quick start](https://github.com/shawnkhattak/asia-lng/wiki/Getting-started) · [Architecture](docs/02-architecture.md) · [Research](research/README.md) · [Milestones](https://github.com/shawnkhattak/asia-lng/milestones)
+[Wiki](https://github.com/shawnkhattak/asia-lng/wiki) · [Run the demo](wiki/Getting-started.md) · [Research](research/README.md) · [Roadmap](wiki/Regional-roadmap.md)
 
-## Research Motivation
+## Why I started this
 
-While researching LNG markets, I've found that a significant amount of information is publicly available but often difficult to collect and work with. Government agencies, customs authorities, and energy companies publish data across different platforms, languages, and reporting formats.
+I wanted to answer a simple question. **How much liquefied natural gas (LNG) does each Asian market buy and sell, and how does that change over time?**
 
-Some of the most useful information is buried in historical statistical tables, monthly PDF reports, and domestic publications that require considerable manual effort to retrieve.
+Much of the information is public, but it’s scattered across customs tables, government PDFs and company announcements in different languages. I’m exploring how AI agents can help find and interpret those sources while keeping every figure traceable to the original report.
 
-I started this project to explore whether a system of AI agents could automate this process and consolidate these sources into a structured database for economic research.
+## How it fits together
 
-## Japan as the first case study
-
-The goal is to build a framework for studying liquefied natural gas markets across Asia. I'm starting with one question about Japan. **How much LNG did Japan import each month, from which countries, and at what average declared value per tonne?**
-
-The first test is to match 12 months of imports by origin to Japan’s published national totals. The planned workflow uses Python for recurring downloads and agents to investigate changes in the source.
+Each source needs its own reader. The plan is to use the same checks and database across Asia.
 
 ```mermaid
 flowchart LR
-    A["Japan Customs CSV"] --> B["Extract tonnes and yen by origin"]
-    B --> C{"Totals match?"}
-    C -->|Yes| D[("Monthly trade history")]
-    C -->|No| E["Investigate and review"]
-    E -->|Recheck| B
-    style A fill:#dbeafe,stroke:#60a5fa,color:#172554
-    style D fill:#dcfce7,stroke:#4ade80,color:#14532d
-    style E fill:#fef3c7,stroke:#fbbf24,color:#78350f
+    A["Customs tables"] --> C["Read local formats"]
+    B["Reports and news"] --> C
+    C --> D["Check units, dates and sources"]
+    D --> E["Compare compatible records"]
+    D --> F["Review discrepancies"]
+    style C fill:#dbeafe,color:#172554
+    style D fill:#fef3c7,color:#78350f
+    style E fill:#dcfce7,color:#14532d
 ```
 
-**Current status** · The offline Python prototype demonstrates revisions using synthetic data. After the Japan pilot, South Korea will test how much of the framework transfers to a second market. [Regional roadmap](docs/08-roadmap.md)
+**Japan is the first test.** I’ll check whether imports by country of origin add up to the national total, first for one month and then for a year.
+
+**Today** the Python prototype runs offline with synthetic data. Live collection, AI agents and the regional database are planned.

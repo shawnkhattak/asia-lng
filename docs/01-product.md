@@ -1,5 +1,13 @@
 # 1 · Product and release plan
 
+## Regional objective
+
+Study how LNG moves into, out of and within Asia, who supplies each market, and how trade relates to storage, weather, infrastructure and procurement. Japan is the first end-to-end pilot. The framework must work when a reporter exports, re-exports or does all three. No specific second market is mandatory.
+
+The product is a set of traceable observations, coverage decisions and reproducible analyses. Each comparison names its members and periods. See the [regional research design](../research/README.md) and [coverage policy](09-coverage.md).
+
+## Japan pilot
+
 The first user is an analyst who currently visits multiple Japanese sites, downloads releases, translates headings and builds a spreadsheet by hand. Give that analyst a reproducible answer and an audit trail. A second user, the operator, needs to see which releases are late, changed or awaiting review.
 
 ## Decisions for the first release
@@ -46,4 +54,4 @@ Planning ranges assume one developer, regular focused work and accessible source
 
 Target January 2015 onward for trade after the twelve-month test. Publish a coverage matrix by dataset, year and vintage availability. Do not promise the same start date for other series. Select the next market by scoring primary-source availability, historical depth, reproducibility, usable terms and incremental analyst value from 0–2 each. Any unresolved access restriction blocks activation regardless of score.
 
-Start discovery with South Korea, then evaluate Taiwan, China and India. Candidate questions include whether KOGAS reports comparable inventories, whether Taiwan publishes import quantities by origin, and whether India's provisional estimates can be paired with final customs numbers. Keep pipeline gas, re-exports, calendar differences and incompatible stock definitions separate. Compare like-for-like measures before publishing a regional total.
+Score each market and measure separately. A West Asian supply series, South Asian import table or Southeast Asian re-export series can expose assumptions that a second importer would miss. Select a compatible second series for transfer testing and a deliberately different series to test exclusion rules. Keep the results distinct.

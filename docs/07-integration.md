@@ -1,6 +1,6 @@
 # Adding a market
 
-Japan establishes the baseline. South Korea tests what transfers. Begin with monthly imports by origin. Each additional measure, such as a utility stock level, needs a separate coverage decision.
+Japan establishes the baseline. Any eligible market can test transfer. Start with imports by origin, then test exports by destination and re-exports separately. See [coverage policy](09-coverage.md). Each additional measure, such as a utility stock level, needs a separate coverage decision.
 
 ## Interface boundary
 

@@ -1,22 +1,19 @@
-"""Select one complete version of a synthetic monthly trade release."""
-from datetime import datetime
-from decimal import Decimal
+"""Compatibility adapter for the original Japan teaching example."""
+from .markets import totals, amount
 
 
 def snapshot(editions, cutoff, month="2025-12"):
-    limit = datetime.fromisoformat(cutoff)
-    eligible = [
-        entry for entry in editions
-        if entry["month"] == month and datetime.fromisoformat(entry["approved"]) <= limit
+    scope = dict(market="JP", flow="import", partner_basis="origin", currency="JPY")
+    normalized = [
+        {**scope, "month": e["month"], "approved": e["approved"],
+         "rows": [{"partner": r["origin"], "tonnes": r["tonnes"],
+                   "value_local": amount(r["thousand_jpy"]) * 1000}
+                  for r in e["rows"]]}
+        for e in editions if e["month"] == month
     ]
-    if not eligible:
-        return None
-    chosen = max(eligible, key=lambda e: datetime.fromisoformat(e["approved"]))
-    rows = chosen["rows"]
-    if not rows:
-        raise ValueError("Empty release")
-    if len({row["origin"] for row in rows}) != len(rows):
-        raise ValueError("Duplicate origin")
-    tonnes = sum(Decimal(row["tonnes"]) for row in rows)
-    yen = sum(Decimal(row["thousand_jpy"]) * 1000 for row in rows)
-    return tonnes, yen, yen / tonnes if tonnes else None
+    try:
+        return totals(normalized, cutoff, month=month, **scope)
+    except ValueError as exc:
+        if str(exc) == "Duplicate partner":
+            raise ValueError("Duplicate origin") from exc
+        raise

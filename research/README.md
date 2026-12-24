@@ -4,13 +4,13 @@ The first study evaluates collection methods. The second studies LNG market beha
 
 ## Study 1 · Can the collection process transfer between markets?
 
-Start in Japan with a monthly customs export, utility stock PDF, corporate announcement and weather form. Establish a scripted baseline before introducing agent assistance. Measure correctness, review time, maintenance effort and cost under matched conditions. Repeat the trade task in South Korea using the [same interface](../docs/07-integration.md). Retain failed attempts in the results.
+Start in Japan with a monthly customs export, utility stock PDF, corporate announcement and weather form. Establish a scripted baseline before introducing agent assistance. Measure correctness, review time, maintenance effort and cost under matched conditions. Repeat the trade task in a second eligible market selected by evidence using the [same interface](../docs/07-integration.md). Retain failed attempts in the results.
 
 Read the [seven evaluation protocols](experiments.md). Use the [market intake template](market-template.json) to document a prospective dataset. Commit only metadata cleared for public use.
 
 ## Study 2 · What changes when source coverage changes?
 
-The initial unit is one reporting territory, origin and calendar month for LNG imports. A national value is valid only after reconciliation. A regional value is valid only for named members on a documented common basis.
+The unit is one reporter, trade direction, partner basis, partner and calendar month. Begin with Japanese imports by origin. Study exporter destinations and re-exports separately. See the [regional inclusion rules](../docs/09-coverage.md). A national value is valid only after reconciliation. A regional value is valid only for named members on a documented common basis.
 
 | Question | Design | What could mislead us? |
 | --- | --- | --- |
@@ -21,6 +21,12 @@ The initial unit is one reporting territory, origin and calendar month for LNG i
 **Concentration example.** One supplier gives 1. Two suppliers with equal shares give 0.5. Where 10% is suppressed, show a sensitivity range using explicitly stated assumptions about how that mass is distributed. Never present the incomplete sum as exact.
 
 **Weather design.** Predefine stations, calendar, geographic scope and alternative temperature bases before inspection. Use month-of-year controls and document trends and serial dependence when there are enough observations. A single twelve-month export demonstrates collection, not a credible basis for estimating seasonal effects. Report descriptive tables when the design cannot support inference.
+
+## Supply, hubs and demand
+
+For exporters, compare monthly export tonnes by destination with documented capacity changes or outages. Do not infer production from shipments. For trading hubs, separate imports, domestic exports, re-exports, bunkering and transit. Match reported exports to counterpart imports only as a diagnostic, allowing for shipping time. Report discrepancies before inferring diversions.
+
+For demand, study power generation, stock changes, weather and industrial activity alongside imports. Verify utility coverage before interpreting inventory changes. Code contracts, tenders, disruptions and policy announcements as dated events. Keep capacities, commitments and delivered flows separate. Test sensitivity to changing members and reporting delays.
 
 ## Replication checklist
 

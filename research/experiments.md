@@ -28,11 +28,15 @@ Replay a renamed header, changed scale, missing column and altered page structur
 
 ## EXP-006 · Country transfer
 
-Freeze the Japan code revision and export hashes before adding Korea. Log engineering time separately for source review, mapping, tests, common code and operations. Count unchanged shared components against a predeclared inventory. Explain every core change, including any change to the database. Compare pre- and post-transfer Japanese outputs at two cutoffs. A single transfer is evidence about one market pair.
+Freeze the Japan code revision and export hashes before adding the independently selected comparison market. Log engineering time separately for source review, mapping, tests, common code and operations. Count unchanged shared components against a predeclared inventory. Explain every core change, including any change to the database. Compare pre- and post-transfer Japanese outputs at two cutoffs. A single transfer is evidence about one market pair.
 
 ## EXP-007 · Cost of assisted collection
 
 Pair normal refreshes and broken-source tasks. Compare a scripted baseline maintained by a person with the same scripts plus agent assistance. Separate initial setup from recurring work. Count requests, runtime, inference charges, storage and review minutes, including failed attempts. Report direct spend per validated release and labor minutes per release separately. If there are no accepted releases, report the cost and zero successes rather than a ratio.
+
+## Regional validity
+
+Use the [proposed decision thresholds](../wiki/Agent-evaluation.md). Repeat the discovery, document and event tasks in another source language. Record the sampling frame, excluded sources and separate results by market, language, reporting system and source type. Test an exporter or hub independently of the importer comparison. Do not extrapolate one pair to all of Asia.
 
 ## Reporting form
 

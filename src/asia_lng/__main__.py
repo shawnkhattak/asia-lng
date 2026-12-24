@@ -5,6 +5,7 @@ from datetime import date
 from pathlib import Path
 
 from .trade import snapshot
+from .markets import sources
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -12,13 +13,17 @@ ROOT = Path(__file__).resolve().parents[2]
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("sources", help="List the Japan pilot catalog")
+    catalog = commands.add_parser("sources", help="List registered sources")
+    catalog.add_argument("--market", type=str.upper, help="Reporting market code, e.g. JP")
     demo = commands.add_parser("demo", help="Replay the synthetic December 2025 example")
     demo.add_argument("--as-of", type=date.fromisoformat, default=date(2026, 3, 1),
                       help="Cutoff date at 00:00 UTC, YYYY-MM-DD")
     args = parser.parse_args()
     if args.command == "sources":
-        for item in json.loads((ROOT / "catalog/japan.json").read_text(encoding="utf-8")):
+        items = list(sources(ROOT / "catalog", args.market))
+        if not items:
+            print("No sources registered for this market.")
+        for item in items:
             print(f"{item['id']:20} {item['status']:12} {item['cadence']:10} {item['publisher']}")
         return
     editions = json.loads((ROOT / "examples/trade.json").read_text(encoding="utf-8"))

@@ -15,7 +15,7 @@ An analyst selecting an origin row can follow it to a published month, the parse
 | ref.entity_alias | Entity ID, local name, language, type, validity, evidence | Ambiguous matches go to review |
 | core.partition_version | One complete dataset slice, period, scope, release, build ID, approved_at, sequence, supersedes | Sequence unique within dataset, period and scope |
 | core.evidence | Release ID, page or row, column or span, original unit and literal, permitted excerpt | Stable locator within release |
-| trade.origin | Partition, importer, commodity, origin code, tonnes, JPY, evidence IDs | Unique partition, importer, code and origin |
+| trade.partner_flow | Partition, reporter, commodity, flow, partner, partner basis, tonnes, value_local, currency, valuation basis and evidence IDs | Unique partition, reporter, flow, product, partner basis and partner |
 | trade.control | Partition, comparison release, reported totals, differences, tolerance and sign-off | One approved control per partition |
 | energy.stock | Partition, reference date, coverage ID, tonnes, evidence ID | Unique partition, date and coverage |
 | weather.daily | Partition, local day, station, temperature, quality, evidence ID | Unique partition, day and station |
@@ -29,7 +29,7 @@ Use NUMERIC for measurements and money, ISO currency codes, DATE for local obser
 
 ## Versioning and atomic publication
 
-1. Stage the entire slice, including control references. A trade slice is one importer, commodity and month across all origins. One annual release can supply twelve slices.
+1. Stage the entire slice, including control references. A trade slice is one reporter, product, flow, partner basis, valuation basis, currency and month across all partners. One annual release can supply twelve slices.
 2. Compute a build identity from source release IDs, slice key, parser version, mappings and validation policy. Reprocessing the same build is a no-op. Compare a sorted normalized payload to avoid publishing spurious changes. Retain changed source metadata and status even if numeric values match.
 3. Lock the slice. Reject stale editions arriving out of order. When edition order is unclear, hold for review. A late download is not automatically newer evidence. Record whether a change corrects a publisher figure or fixes local processing.
 4. In one transaction insert the accepted version, evidence references, all detail rows, control results and the successful slice watermark. Commit only after checks pass. A failed batch leaves the last approved picture available. A missing origin in a replacement requires a completeness check.
@@ -39,7 +39,7 @@ Use NUMERIC for measurements and money, ISO currency codes, DATE for local obser
 
 Default to **system as-of** using approval time. This answers what this installation could actually have shown then. A later backfill cannot populate an earlier system cutoff. A separate publisher-as-of view needs trustworthy historical publication records for each vintage. Exclude unknown dates and date-only releases from intraday claims. Never assign a fixed annual file to its observation month as its release date.
 
-Illustrative PostgreSQL query for the system view after migrations are implemented. Bind dataset, scope and cutoff. Scope here fixes Japan and LNG. Incomplete releases are excluded upstream.
+Illustrative PostgreSQL query for the system view after migrations are implemented. Bind dataset, scope and cutoff. Scope fixes one reporter, product, flow, partner definition, currency and valuation basis. Incomplete releases are excluded upstream.
 
 ```sql
 WITH chosen AS (
@@ -51,15 +51,15 @@ WITH chosen AS (
   ORDER BY dataset_id, scope, period_start, approved_at DESC, sequence DESC
 )
 SELECT c.period_start, c.id AS version_id, sum(t.tonnes) AS tonnes,
-       sum(t.jpy) AS value_jpy,
-       sum(t.jpy)::numeric / nullif(sum(t.tonnes), 0) AS jpy_per_tonne
-FROM chosen c JOIN trade.origin t ON t.partition_id = c.id
-GROUP BY c.period_start, c.id
-HAVING count(*) = count(t.tonnes) AND count(*) = count(t.jpy)
+       t.currency, sum(t.value_local) AS value_local,
+       sum(t.value_local)::numeric / nullif(sum(t.tonnes), 0) AS local_per_tonne
+FROM chosen c JOIN trade.partner_flow t ON t.partition_id = c.id
+GROUP BY c.period_start, c.id, t.currency
+HAVING count(*) = count(t.tonnes) AND count(*) = count(t.value_local)
 ORDER BY c.period_start;
 ```
 
-The national unit value divides total declared value by total tonnes. Never average the individual suppliers' prices. An origin share uses the same month's eligible tonnes. Record missing baselines for growth calculations. Avoid FX and heat-content assumptions in v0.1.
+The national unit value divides total declared value by total tonnes. Never average the individual suppliers' prices. A partner share uses the same month's eligible tonnes. Record missing baselines for growth calculations. Avoid FX and heat-content assumptions in v0.1.
 
 ## Worked acceptance case
 
