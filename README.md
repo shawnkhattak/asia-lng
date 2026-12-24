@@ -1,14 +1,76 @@
-# Asia LNG
+# Multi-Agent Framework for Open-Source Data Collection and Analysis of Asian LNG Markets
 
-[Wiki](https://github.com/shawnkhattak/asia-lng/wiki) · [Milestones](https://github.com/shawnkhattak/asia-lng/milestones) · [Issues](https://github.com/shawnkhattak/asia-lng/issues) · [Source catalog](catalog/japan.json)
+**Shawn Khattak**  
+Energy Economics · International Trade · Applied Statistics · Artificial Intelligence
 
-**How much LNG did Japan import each month, where did it come from, and what was the average declared value per tonne?**
+## Research Motivation
 
-Asia LNG aims to answer that question from public data and trace each figure to its original release. The Japan pilot will connect trade statistics, power-sector stocks, weather and contract announcements. The first release targets a year of reconciled imports by country of origin.
+While researching liquefied natural gas (LNG) markets, I kept running into the same problem. Much of the data I needed was public, but putting it together meant going through each source by hand.
 
-**Current status** · The offline CLI reads four candidate source records and demonstrates how a correction changes a monthly total. All example figures are synthetic. Live collectors, PostgreSQL and agent workflows are planned.
+Take Japan. I can find monthly imports by country in customs tables, weekly inventories in Japanese government PDFs, and supply agreements in company announcements. Each source uses different dates, units, and reporting conventions.
 
-## Try the example
+I started this project to see how much of that work AI agents could handle reliably. I want to build a historical database where I can trace each figure back to the original publication and see how it changed over time.
+
+## Research Scope
+
+```mermaid
+flowchart TD
+    A["Asian LNG Markets"] --> B["Supply"] & C["Demand"] & D["Trade"] & E["External Factors"]
+    B --> F["Production<br/>Infrastructure<br/>Disruptions"]
+    C --> G["Power generation<br/>Consumption<br/>Inventories"]
+    D --> H["Trade flows<br/>Shipping<br/>Contracts and pricing"]
+    E --> I["Weather<br/>Geopolitics<br/>Macroeconomics"]
+    classDef root fill:#bfdbfe,stroke:#60a5fa,color:#172554
+    classDef supply fill:#bbf7d0,stroke:#4ade80,color:#052e16
+    classDef demand fill:#fef3c7,stroke:#fbbf24,color:#451a03
+    classDef trade fill:#ddd6fe,stroke:#a78bfa,color:#2e1065
+    classDef external fill:#fecdd3,stroke:#fb7185,color:#4c0519
+    class A root
+    class B,F supply
+    class C,G demand
+    class D,H trade
+    class E,I external
+```
+
+## Methodology
+
+The proposed framework uses Python scripts for repeatable downloads and AI agents to find sources, interpret multilingual documents, and investigate changes to websites. Records that fail validation go to review before entering the database.
+
+```mermaid
+flowchart TD
+    A["Source discovery"] --> B["Government statistics"] & C["Interactive portals"] & D["Reports and PDFs"] & E["News and events"]
+    B & C & D & E --> F["Extract data and record sources"]
+    F --> G["Translate labels and standardize units"]
+    G --> H{"Do the records pass validation?"}
+    H -->|Yes| I[("Research database")]
+    H -->|No| J["Review source evidence"]
+    J -->|Correct and recheck| G
+    I --> K["Statistical analysis"] & L["Econometric modeling"] & M["Visualization"]
+    classDef source fill:#dbeafe,stroke:#93c5fd,color:#172554
+    classDef process fill:#fef3c7,stroke:#fbbf24,color:#451a03
+    classDef output fill:#ccfbf1,stroke:#5eead4,color:#042f2e
+    class B,C,D,E source
+    class F,G,H process
+    class K,L,M output
+    style A fill:#ddd6fe,stroke:#a78bfa,color:#2e1065
+    style I fill:#bbf7d0,stroke:#4ade80,color:#052e16
+    style J fill:#fecdd3,stroke:#fb7185,color:#4c0519
+```
+
+## Research Objectives
+
+- Measure how accurately agents extract figures, units, and dates from multilingual sources.
+- Build a historical record of Asian LNG trade that preserves revisions to published data.
+- Study how weather, power generation, and supply disruptions relate to changes in LNG imports.
+
+## Development
+
+The first goal is to reconcile 12 months of Japanese LNG imports by country of origin against official national totals. The current Python prototype lists four candidate sources and uses synthetic data to demonstrate how a correction affects a monthly total.
+
+[Research wiki](https://github.com/shawnkhattak/asia-lng/wiki) · [Architecture](docs/02-architecture.md) · [Source catalog](catalog/japan.json) · [Milestones](https://github.com/shawnkhattak/asia-lng/milestones) · [Issues](https://github.com/shawnkhattak/asia-lng/issues)
+
+<details>
+<summary>Run the offline example and tests</summary>
 
 Use Python 3.11 or later. No installation, credentials or network calls are required after cloning.
 
@@ -32,28 +94,4 @@ Both queries look at December 2025. The cutoff controls which approved version w
 
 The correction removes one origin. Selecting a complete monthly version keeps the earlier result reproducible. Divide total value by total tonnes to weight each supplier by volume.
 
-## Japan pilot
-
-| Source | Measure | Main check |
-| --- | --- | --- |
-| Japan Customs via e-Stat | Monthly imports and declared CIF value | Reconcile origin rows to the national total |
-| ANRE | Weekend LNG stock for major power utilities | Verify the scope, reference date and unit |
-| JERA | Contract announcements | Link reports of the same agreement |
-| JMA | Daily station temperature | Preserve station and quality flags |
-
-## Roadmap
-
-| Milestone | Completion test |
-| --- | --- |
-| [A · Source evidence](https://github.com/shawnkhattak/asia-lng/milestone/1) | Confirm the customs file layout and control totals |
-| [B · First month](https://github.com/shawnkhattak/asia-lng/milestone/2) | Reproduce December 2025 by origin |
-| [C · Trade history · v0.1.0](https://github.com/shawnkhattak/asia-lng/milestone/3) | Reconcile twelve months and preserve corrections |
-| [D · Stocks and news](https://github.com/shawnkhattak/asia-lng/milestone/4) | Review inventory reports and multilingual contract claims |
-| [E · Browser and discovery](https://github.com/shawnkhattak/asia-lng/milestone/5) | Replay an approved browser recipe and detect a layout change |
-| [F · Japan pilot · v0.2.0](https://github.com/shawnkhattak/asia-lng/milestone/6) | Verify analyst views, scheduled checks and recovery |
-
-## Development
-
-Start with [Python tooling](https://github.com/shawnkhattak/asia-lng/issues/1) or [customs verification](https://github.com/shawnkhattak/asia-lng/issues/2). Keep original downloads, credentials and private evidence outside Git. Use synthetic fixtures for tests. Verify each publisher's access, reuse and retention conditions before activating an adapter.
-
-[Release criteria](docs/01-product.md) · [Architecture and agents](docs/02-architecture.md) · [Source playbook](docs/03-sources.md) · [Data model](docs/04-data-model.md) · [Operations](docs/05-operations.md) · [Backlog](docs/06-backlog.md)
+</details>
