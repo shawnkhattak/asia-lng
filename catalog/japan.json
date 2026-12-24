@@ -1,0 +1,35 @@
+[
+  {
+    "id": "jp_customs_import", "publisher": "Ministry of Finance, Japan Customs via e-Stat",
+    "url": "https://www.customs.go.jp/toukei/info/tsdl_e.htm",
+    "hosts": ["www.customs.go.jp", "www.e-stat.go.jp"],
+    "languages": ["ja","en"], "timezone": "Asia/Tokyo",
+    "method": "csv", "grain": "month, commodity, origin", "cadence": "monthly",
+    "measures": ["import_tonnes","declared_value_jpy"],
+    "status": "candidate", "access_review": "pending", "enabled": false
+  },
+  {
+    "id": "jp_anre_stock", "publisher": "Agency for Natural Resources and Energy",
+    "url": "https://www.enecho.meti.go.jp/category/electricity_and_gas/electricity_measures/pdf/denryoku_LNG_stock.pdf",
+    "hosts": ["www.enecho.meti.go.jp"], "languages": ["ja"], "timezone": "Asia/Tokyo",
+    "method": "pdf", "grain": "reference date, covered utility group", "cadence": "weekly",
+    "measures": ["power_utility_lng_stock_tonnes"],
+    "status": "candidate", "access_review": "pending", "enabled": false
+  },
+  {
+    "id": "jp_jera_news", "publisher": "JERA",
+    "url": "https://www.jera.co.jp/en/news/",
+    "hosts": ["www.jera.co.jp"], "languages": ["ja","en"], "timezone": "Asia/Tokyo",
+    "method": "html", "grain": "announcement, supported claim", "cadence": "event",
+    "measures": ["lng_contract_announcement"],
+    "status": "candidate", "access_review": "pending", "enabled": false
+  },
+  {
+    "id": "jp_jma_daily", "publisher": "Japan Meteorological Agency",
+    "url": "https://www.data.jma.go.jp/risk/obsdl/",
+    "hosts": ["www.data.jma.go.jp"], "languages": ["ja"], "timezone": "Asia/Tokyo",
+    "method": "interactive_export", "grain": "local day, station", "cadence": "daily",
+    "measures": ["mean_air_temperature_c"],
+    "status": "candidate", "access_review": "pending", "enabled": false
+  }
+]
