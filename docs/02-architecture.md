@@ -1,5 +1,7 @@
 # 2 · Architecture and agent workflows
 
+The [market integration specification](07-integration.md) defines the boundary between local data sources and shared validation. Start with Japan. Extract reusable interfaces once the pilot has a reproducible baseline.
+
 ## Two paths into one evidence store
 
 ```mermaid
@@ -29,7 +31,7 @@ Create modules when their first issue starts. The starter includes an offline CL
 | --- | --- |
 | src/asia_lng/cli.py | Thin command layer, dates and output paths |
 | src/asia_lng/catalog/ | Typed source manifests, activation and policy checks |
-| src/asia_lng/adapters/jp/ | customs.py, anre.py, jera.py, jma.py |
+| src/asia_lng/countries/japan/ | customs.py, anre.py, jera.py, jma.py |
 | src/asia_lng/acquire/ | HTTP, browser, file validation and storage |
 | src/asia_lng/domain/ | Decimal quantities, units, country mappings, event schemas |
 | src/asia_lng/quality/ | Structural checks, reconciliation, exceptions |

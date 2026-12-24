@@ -63,7 +63,6 @@ Start with A01. Extend the starter CLI with a dependency lock, lint and test che
 
 ## After the pilot
 
-1. Extend Japanese customs history toward 2015 one year at a time. Track gaps and revisions. Benchmark with and without annual file caching.
-2. Add one second country with the same four source cards. Compare reporting scope before producing cross-country charts.
-3. Add power generation and nuclear availability, then terminal infrastructure and tenders. Use separate schemas for capacity, planned outages and realized output.
-4. Test an import forecasting baseline only after vintage coverage is measured. Compare seasonal naïve forecasts against richer models in rolling time windows. Use only observations available at each forecast cutoff.
+[Milestones G–L](08-roadmap.md) continue the Japan pilot with a reusable adapter interface, a South Korean validation study, staged regional coverage and replication tests. [Experiment protocols](../research/experiments.md) define the comparisons before results are collected.
+
+Longer Japanese history remains a separate research target. Extend toward 2015 one year at a time where editions can be verified. Track gaps, actual vintage availability and the cost of repeat downloads. Additional questions about nuclear generation, terminal capacity and tenders require separate source reviews.

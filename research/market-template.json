@@ -1,0 +1,44 @@
+{
+  "status": "candidate",
+  "enabled": false,
+  "reporter": null,
+  "source": {
+    "publisher": null,
+    "url": null,
+    "hosts": [],
+    "languages": [],
+    "timezone": null,
+    "terms_url": null,
+    "access_review": "pending",
+    "retention": null,
+    "redistribution": null,
+    "external_processing": null
+  },
+  "series": {
+    "flow": null,
+    "partner_basis": null,
+    "commodity_code": null,
+    "codebook_year": null,
+    "period_basis": null,
+    "quantity_unit": null,
+    "quantity_multiplier": null,
+    "currency": null,
+    "value_multiplier": null,
+    "valuation_basis": null,
+    "missing_flags": [],
+    "revision_order": null
+  },
+  "validation": {
+    "control_url": null,
+    "control_edition": null,
+    "example_locators": [],
+    "rounding_rule": null,
+    "reviewer": null,
+    "reviewed_at": null
+  },
+  "comparability": {
+    "reference": null,
+    "decision": "pending",
+    "reason": null
+  }
+}
