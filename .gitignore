@@ -13,3 +13,7 @@ backups/
 *.log
 *.dump
 *.sqlite*
+
+build/
+dist/
+*.egg-info/

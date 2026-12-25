@@ -1,94 +1,22 @@
-[
-  {
-    "id": "jp_customs_import",
-    "publisher": "Ministry of Finance, Japan Customs via e-Stat",
-    "url": "https://www.customs.go.jp/toukei/info/tsdl_e.htm",
-    "hosts": [
-      "www.customs.go.jp",
-      "www.e-stat.go.jp"
-    ],
-    "languages": [
-      "ja",
-      "en"
-    ],
-    "timezone": "Asia/Tokyo",
-    "method": "csv",
-    "grain": "month, commodity, origin",
-    "cadence": "monthly",
-    "measures": [
-      "import_tonnes",
-      "declared_value_jpy"
-    ],
-    "status": "candidate",
-    "access_review": "pending",
-    "enabled": false,
-    "market": "JP"
-  },
-  {
-    "id": "jp_anre_stock",
-    "publisher": "Agency for Natural Resources and Energy",
-    "url": "https://www.enecho.meti.go.jp/category/electricity_and_gas/electricity_measures/pdf/denryoku_LNG_stock.pdf",
-    "hosts": [
-      "www.enecho.meti.go.jp"
-    ],
-    "languages": [
-      "ja"
-    ],
-    "timezone": "Asia/Tokyo",
-    "method": "pdf",
-    "grain": "reference date, covered utility group",
-    "cadence": "weekly",
-    "measures": [
-      "power_utility_lng_stock_tonnes"
-    ],
-    "status": "candidate",
-    "access_review": "pending",
-    "enabled": false,
-    "market": "JP"
-  },
-  {
-    "id": "jp_jera_news",
-    "publisher": "JERA",
-    "url": "https://www.jera.co.jp/en/news/",
-    "hosts": [
-      "www.jera.co.jp"
-    ],
-    "languages": [
-      "ja",
-      "en"
-    ],
-    "timezone": "Asia/Tokyo",
-    "method": "html",
-    "grain": "announcement, supported claim",
-    "cadence": "event",
-    "measures": [
-      "lng_contract_announcement"
-    ],
-    "status": "candidate",
-    "access_review": "pending",
-    "enabled": false,
-    "market": "JP"
-  },
-  {
-    "id": "jp_jma_daily",
-    "publisher": "Japan Meteorological Agency",
-    "url": "https://www.data.jma.go.jp/risk/obsdl/",
-    "hosts": [
-      "www.data.jma.go.jp"
-    ],
-    "languages": [
-      "ja"
-    ],
-    "timezone": "Asia/Tokyo",
-    "method": "interactive_export",
-    "grain": "local day, station",
-    "cadence": "daily",
-    "measures": [
-      "mean_air_temperature_c"
-    ],
-    "status": "candidate",
-    "access_review": "pending",
-    "enabled": false,
-    "market": "JP"
-  }
-]
+{
+  "id": "jp_customs_import",
+  "market": "JP",
+  "publisher": "Ministry of Finance, Japan via e-Stat",
+  "hosts": ["www.e-stat.go.jp"],
+  "enabled": true,
+  "access_review": "approved",
+  "editions": [
+    {
+      "year": 2025,
+      "published_at": "2026-11-13T00:00:00+09:00",
+      "detail": {
+        "url": "https://www.e-stat.go.jp/en/stat-search/file-download?statInfId=000040524644&fileKind=1",
+        "sha256": "3e9ba94858a966faba581e619fe474c222afedab727aaec9f10354fb4d731833"
+      },
+      "control": {
+        "url": "https://www.e-stat.go.jp/en/stat-search/file-download?statInfId=000040524663&fileKind=1",
+        "sha256": "929dba4a8de90729c702c78e25037c11b46d1963f75c63539f902b0324fa9127"
+      }
+    }
+  ]
+}

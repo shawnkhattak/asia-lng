@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "asia-lng"
+version = "0.1.0"
+requires-python = ">=3.11"
+description = "Reconciled monthly LNG imports by origin"
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "ruff>=0.14,<0.18"]
+
+[project.scripts]
+asia-lng = "asia_lng.__main__:main"
+
+[tool.setuptools]
+packages = ["asia_lng", "asia_lng.adapters", "asia_lng.catalog"]
+package-dir = {asia_lng = "src/asia_lng", "asia_lng.catalog" = "catalog"}
+
+[tool.setuptools.package-data]
+"asia_lng.catalog" = ["japan.json"]

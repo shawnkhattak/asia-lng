@@ -1,1 +1,1 @@
-"""Offline tools for the Asia LNG pilot."""
+"""Monthly LNG trade data."""

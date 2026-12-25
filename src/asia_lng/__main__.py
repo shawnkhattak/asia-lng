@@ -1,41 +1,86 @@
-"""Read the pilot catalog or replay a synthetic trade correction."""
 import argparse
-import json
-from datetime import date
+import csv
+import re
+from dataclasses import asdict, fields
+from datetime import UTC, datetime
 from pathlib import Path
+from subprocess import CalledProcessError
+from tempfile import TemporaryDirectory
 
-from .trade import snapshot
-from .markets import sources
+from .adapters import jp_customs
+from .reconcile import reconcile
+from .schema import Trade
 
-ROOT = Path(__file__).resolve().parents[2]
+ADAPTERS = {"jp": jp_customs.batches}
+
+
+def run(market, months, cutoff, output):
+    count = 0
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=output.parent) as tmp:
+        staged = Path(tmp) / "trade.csv"
+        with staged.open("w", encoding="utf8", newline="") as stream:
+            writer = csv.DictWriter(
+                stream,
+                fieldnames=[f.name for f in fields(Trade)]
+                + ["sequence", "detail_sha256", "control_sha256"],
+                lineterminator="\n",
+            )
+            writer.writeheader()
+            seen = []
+            for rows, control, edition in ADAPTERS[market](
+                months, cutoff, Path("data/raw")
+            ):
+                reconcile(rows, control)
+                seen.append(control.month)
+                for row in sorted(rows, key=lambda r: r.partner):
+                    writer.writerow(
+                        {
+                            **asdict(row),
+                            "published_at": row.published_at.isoformat(),
+                            "sequence": edition.get("sequence"),
+                            "detail_sha256": edition["detail"]["sha256"],
+                            "control_sha256": edition["control"]["sha256"],
+                        }
+                    )
+                    count += 1
+                print(
+                    f"{control.month} OK  {control.tonnes:,} tonnes  {control.value_local:,} {control.currency}"
+                )
+            if seen != months:
+                raise ValueError("incomplete or unexpected months")
+        staged.replace(output)
+    print(f"{count} rows written to {output}")
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    commands = parser.add_subparsers(dest="command", required=True)
-    catalog = commands.add_parser("sources", help="List registered sources")
-    catalog.add_argument("--market", type=str.upper, help="Reporting market code, e.g. JP")
-    demo = commands.add_parser("demo", help="Replay the synthetic December 2025 example")
-    demo.add_argument("--as-of", type=date.fromisoformat, default=date(2026, 3, 1),
-                      help="Cutoff date at 00:00 UTC, YYYY-MM-DD")
+    parser = argparse.ArgumentParser(prog="asia-lng")
+    parser.add_argument("command", choices=["run"])
+    parser.add_argument("market", choices=ADAPTERS)
+    period = parser.add_mutually_exclusive_group(required=True)
+    period.add_argument("--month", metavar="YYYY-MM")
+    period.add_argument("--year", metavar="YYYY")
+    parser.add_argument(
+        "--cutoff", type=datetime.fromisoformat, default=datetime.now(UTC)
+    )
     args = parser.parse_args()
-    if args.command == "sources":
-        items = list(sources(ROOT / "catalog", args.market))
-        if not items:
-            print("No sources registered for this market.")
-        for item in items:
-            print(f"{item['id']:20} {item['status']:12} {item['cadence']:10} {item['publisher']}")
-        return
-    editions = json.loads((ROOT / "examples/trade.json").read_text(encoding="utf-8"))
-    cutoff = f"{args.as_of}T00:00:00Z"
-    result = snapshot(editions, cutoff)
-    print(f"Synthetic data | December 2025 | as of {cutoff}")
-    if result is None:
-        print("No approved version at this cutoff.")
-        return
-    tonnes, yen, average = result
-    ratio = f"{average:,.2f} JPY/t" if average is not None else "no unit value"
-    print(f"{tonnes:,} tonnes | {yen:,} JPY | {ratio}")
+    window = args.month or args.year
+    if not re.fullmatch(
+        r"[0-9]{4}-(0[1-9]|1[0-2])" if args.month else r"[0-9]{4}", window
+    ):
+        parser.error("expected YYYY-MM or YYYY")
+    months = (
+        [args.month] if args.month else [f"{args.year}-{i:02}" for i in range(1, 13)]
+    )
+    try:
+        run(
+            args.market,
+            months,
+            args.cutoff,
+            Path("data") / f"{args.market}_{window}.csv",
+        )
+    except (ValueError, KeyError, OSError, CalledProcessError, csv.Error) as exc:
+        parser.error(str(exc))
 
 
 if __name__ == "__main__":

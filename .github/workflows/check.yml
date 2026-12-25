@@ -3,10 +3,8 @@ on: [push, pull_request]
 permissions:
   contents: read
 jobs:
-  offline-check:
+  test:
     runs-on: ubuntu-latest
-    env:
-      PYTHONPATH: src
     steps:
       - uses: actions/checkout@v4
         with:
@@ -14,7 +12,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python3 scripts/check.py
-      - run: python3 -m unittest discover -s tests -v
-      - run: python3 -m asia_lng sources
-      - run: python3 -m asia_lng demo --as-of 2026-02-01
+      - run: python -m pip install '.[dev]'
+      - run: ruff check && ruff format --check
+      - run: python scripts/check.py
+      - run: pytest -q

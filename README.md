@@ -1,31 +1,27 @@
-# Multi-Agent Framework for Open-Source Data Collection and Analysis of Asian LNG Markets
+# Asia LNG
 
-**Shawn Khattak**
+How much liquefied natural gas (LNG) does each Asian market import, where does it come from, and what does it cost?
 
-[Wiki](https://github.com/shawnkhattak/asia-lng/wiki) · [Run the demo](wiki/Getting-started.md) · [Research](research/README.md) · [Roadmap](wiki/Regional-roadmap.md)
+I started this project because answering those questions often means digging through government tables in different languages and formats. The goal is to make public trade data easier to compare across Asia, one market at a time.
 
-## Why I started this
+**Japan is the first working example.** [Explore the 2025 data](exports/jp_2025.csv). All 12 months match Japan’s published national totals for both weight and value.
 
-I wanted to answer a simple question. **How much liquefied natural gas (LNG) does each Asian market buy and sell, and how does that change over time?**
+## How it works
 
-Much of the information is public, but it’s scattered across customs tables, government PDFs and company announcements in different languages. I’m exploring how AI agents can help find and interpret those sources while keeping every figure traceable to the original report.
+1. A country adapter saves the original files and translates local headings and units into a common format.
+2. A shared check adds up imports by origin and compares them with the national total.
+3. If both numbers match for every requested month, the CLI writes one CSV with one row per month and origin.
 
-## How it fits together
+## Run Japan
 
-Each source needs its own reader. The plan is to use the same checks and database across Asia.
+From this checkout, use Python 3.11+ and curl.
 
-```mermaid
-flowchart LR
-    A["Customs tables"] --> C["Read local formats"]
-    B["Reports and news"] --> C
-    C --> D["Check units, dates and sources"]
-    D --> E["Compare compatible records"]
-    D --> F["Review discrepancies"]
-    style C fill:#dbeafe,color:#172554
-    style D fill:#fef3c7,color:#78350f
-    style E fill:#dcfce7,color:#14532d
+```sh
+python -m pip install .
+asia-lng run jp --month 2025-12
+asia-lng run jp --year 2025
 ```
 
-**Japan is the first test.** I’ll check whether imports by country of origin add up to the national total, first for one month and then for a year.
+The first run downloads two e-Stat files. Later runs reuse them. Open `data/jp_2025.csv` for the full year. December alone totals **6,538,367 tonnes** worth **¥561,150,364,000**.
 
-**Today** the Python prototype runs offline with synthetic data. Live collection, AI agents and the regional database are planned.
+[Data fields and checks](docs/schema.md) · [Sources, coverage and future work](docs/sources.md)
